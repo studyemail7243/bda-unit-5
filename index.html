@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 5 - R Programming | BDA Exam Answers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            color: #1a1a1a;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 50px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px double #2c3e50;
+            padding-bottom: 25px;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 28px;
+            color: #2c3e50;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .header .subtitle {
+            font-size: 16px;
+            color: #555;
+            font-style: italic;
+        }
+        .header .info {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: #2c3e50;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        .theme-toggle:hover {
+            background: #e74c3c;
+            transform: scale(1.05);
+        }
+        .theme-toggle .icon {
+            margin-right: 6px;
+        }
+        .question-block {
+            margin-bottom: 50px;
+            page-break-inside: avoid;
+        }
+        .question-title {
+            background: #2c3e50;
+            color: #fff;
+            padding: 15px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-left: 5px solid #e74c3c;
+            margin-bottom: 20px;
+        }
+        .question-title .qno {
+            color: #e74c3c;
+            font-size: 18px;
+            margin-right: 8px;
+        }
+        .marks {
+            float: right;
+            background: #e74c3c;
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 3px;
+            font-size: 13px;
+        }
+        .answer-content h3 {
+            color: #2c3e50;
+            font-size: 16px;
+            margin: 20px 0 10px 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+        .answer-content p {
+            text-align: justify;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        .answer-content ul, .answer-content ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        .answer-content li {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e1e4e8;
+            border-left: 4px solid #2c3e50;
+            padding: 15px 20px;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        .code-comment {
+            color: #6a737d;
+            font-style: italic;
+        }
+        .output-block {
+            background: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            border-left: 4px solid #4caf50;
+            padding: 12px 20px;
+            margin: 10px 0 15px 0;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+        }
+        .note-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-left: 4px solid #f39c12;
+            padding: 12px 15px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        .note-box strong {
+            color: #d35400;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        th {
+            background: #2c3e50;
+            color: #fff;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .two-col {
+            display: flex;
+            gap: 20px;
+            margin: 15px 0;
+        }
+        .two-col > div {
+            flex: 1;
+        }
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 30px;
+            }
+            .question-block {
+                page-break-inside: avoid;
+            }
+            .theme-toggle {
+                display: none;
+            }
+        }
+        /* ===== DARK MODE ===== */
+        body.dark-mode {
+            background: #1a1a2e;
+            color: #e0e0e0;
+        }
+        body.dark-mode .container {
+            background: #16213e;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.4);
+        }
+        body.dark-mode .header {
+            border-bottom-color: #e94560;
+        }
+        body.dark-mode .header h1 {
+            color: #e0e0e0;
+        }
+        body.dark-mode .header .subtitle {
+            color: #a0a0a0;
+        }
+        body.dark-mode .header .info {
+            color: #888;
+        }
+        body.dark-mode .question-title {
+            background: #0f3460;
+            border-left-color: #e94560;
+            color: #fff;
+        }
+        body.dark-mode .marks {
+            background: #e94560;
+        }
+        body.dark-mode .answer-content h3 {
+            color: #e0e0e0;
+            border-bottom-color: #444;
+        }
+        body.dark-mode .answer-content p,
+        body.dark-mode .answer-content li {
+            color: #d0d0d0;
+        }
+        body.dark-mode .code-block {
+            background: #0d1117;
+            border-color: #30363d;
+            border-left-color: #58a6ff;
+            color: #c9d1d9;
+        }
+        body.dark-mode .output-block {
+            background: #0d2818;
+            border-color: #238636;
+            border-left-color: #3fb950;
+            color: #aff5b4;
+        }
+        body.dark-mode .note-box {
+            background: #3d2800;
+            border-color: #d29922;
+            border-left-color: #d29922;
+            color: #e3b341;
+        }
+        body.dark-mode table {
+            border-color: #444;
+        }
+        body.dark-mode th {
+            background: #0f3460;
+            color: #fff;
+        }
+        body.dark-mode td {
+            border-color: #444;
+            color: #d0d0d0;
+        }
+        body.dark-mode tr:nth-child(even) {
+            background: #1a1a3e;
+        }
+        body.dark-mode .theme-toggle {
+            background: #e94560;
+        }
+        body.dark-mode .theme-toggle:hover {
+            background: #ff6b6b;
+        }
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+                font-size: 15px;
+            }
+            .container {
+                padding: 20px 15px;
+                max-width: 100%;
+            }
+            .header h1 {
+                font-size: 20px;
+                letter-spacing: 1px;
+            }
+            .header .subtitle {
+                font-size: 14px;
+            }
+            .header .info {
+                font-size: 12px;
+            }
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                padding: 8px 12px;
+                font-size: 12px;
+                border-radius: 20px;
+            }
+            .theme-toggle .icon {
+                margin-right: 4px;
+            }
+            .question-title {
+                font-size: 14px;
+                padding: 12px 15px;
+            }
+            .question-title .qno {
+                font-size: 15px;
+            }
+            .marks {
+                float: none;
+                display: inline-block;
+                margin-top: 5px;
+                font-size: 11px;
+            }
+            .answer-content h3 {
+                font-size: 15px;
+            }
+            .answer-content p,
+            .answer-content li {
+                font-size: 14px;
+            }
+            .code-block {
+                font-size: 12px;
+                padding: 12px 14px;
+                white-space: pre-wrap;
+                word-wrap: break-word;
+            }
+            .output-block {
+                font-size: 12px;
+                padding: 10px 14px;
+            }
+            table {
+                font-size: 12px;
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            th, td {
+                padding: 8px 10px;
+            }
+            .two-col {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .note-box {
+                font-size: 13px;
+                padding: 10px 12px;
+            }
+        }
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+            .container {
+                padding: 15px 10px;
+            }
+            .header h1 {
+                font-size: 18px;
+            }
+            .question-title {
+                font-size: 13px;
+                padding: 10px 12px;
+            }
+            .code-block {
+                font-size: 11px;
+                padding: 10px 12px;
+            }
+            .answer-content p,
+            .answer-content li {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+        <span class="icon" id="themeIcon">🌙</span>
+        <span id="themeText">Dark Mode</span>
+    </button>
+    <div class="container">
+        <div class="header">
+            <h1>Unit 5 — R Programming</h1>
+            <div class="subtitle">Big Data Analytics (BDA) — Examination Answers</div>
+            <div class="info">Each question answered for 10 Marks | Theory + Programs + Diagrams as required</div>
+        </div>
+
+        <!-- QUESTION 1 -->
+        <div class="question-block">
+            <div class="question-title">
+                <span class="qno">Q1.</span> Explain R Programming Operators with examples. <span class="marks">[10 Marks]</span>
+            </div>
+            <div class="answer-content">
+                <h3>1. Introduction</h3>
+                <p>Operators in R are special symbols or functions that perform specific operations on operands (variables and values). R provides a rich set of operators for arithmetic, relational, logical, assignment, and special operations.</p>
+
+                <h3>2. Types of Operators in R</h3>
+
+                <h3>2.1 Arithmetic Operators</h3>
+                <p>Used for mathematical computations on numeric values.</p>
+                <table>
+                    <tr><th>Operator</th><th>Description</th><th>Example</th><th>Result</th></tr>
+                    <tr><td>+</td><td>Addition</td><td>5 + 3</td><td>8</td></tr>
+                    <tr><td>-</td><td>Subtraction</td><td>5 - 3</td><td>2</td></tr>
+                    <tr><td>*</td><td>Multiplication</td><td>5 * 3</td><td>15</td></tr>
+                    <tr><td>/</td><td>Division</td><td>5 / 3</td><td>1.667</td></tr>
+                    <tr><td>^ or **</td><td>Exponentiation</td><td>2^3</td><td>8</td></tr>
+                    <tr><td>%%</td><td>Modulus (Remainder)</td><td>5 %% 3</td><td>2</td></tr>
+                    <tr><td>%/%</td><td>Integer Division</td><td>5 %/% 3</td><td>1</td></tr>
+                </table>
+
+                <div class="code-block"># Arithmetic Operators in R
+a &lt;- 10
+b &lt;- 3
+
+cat("Addition:", a + b, "\n")        # 13
+cat("Subtraction:", a - b, "\n")   # 7
+cat("Multiplication:", a * b, "\n") # 30
+cat("Division:", a / b, "\n")        # 3.333
+cat("Power:", a^b, "\n")             # 1000
+cat("Modulus:", a %% b, "\n")        # 1
+cat("Integer Div:", a %/% b, "\n")   # 3</div>
+
+                <h3>2.2 Relational (Comparison) Operators</h3>
+                <p>Used to compare two values and return TRUE or FALSE.</p>
+                <table>
+                    <tr><th>Operator</th><th>Description</th><th>Example (x=5, y=3)</th></tr>
+                    <tr><td>&lt;</td><td>Less than</td><td>x &lt; y → FALSE</td></tr>
+                    <tr><td>&gt;</td><td>Greater than</td><td>x &gt; y → TRUE</td></tr>
+                    <tr><td>&lt;=</td><td>Less than or equal</td><td>x &lt;= y → FALSE</td></tr>
+                    <tr><td>&gt;=</td><td>Greater than or equal</td><td>x &gt;= y → TRUE</td></tr>
+                    <tr><td>==</td><td>Equal to</td><td>x == y → FALSE</td></tr>
+                    <tr><td>!=</td><td>Not equal to</td><td>x != y → TRUE</td></tr>
+                </table>
+
+                <div class="code-block"># Relational Operators
+x &lt;- 7
+y &lt;- 4
+
+cat("x &gt; y:", x &gt; y, "\n")     # TRUE
+cat("x == y:", x == y, "\n")   # FALSE
+cat("x != y:", x != y, "\n")   # TRUE</div>
+
+                <h3>2.3 Logical Operators</h3>
+                <p>Used to combine or negate logical values (TRUE/FALSE).</p>
+                <table>
+                    <tr><th>Operator</th><th>Description</th><th>Example</th></tr>
+                    <tr><td>&</td><td>Element-wise AND</td><td>c(TRUE, FALSE) & c(TRUE, TRUE) → TRUE, FALSE</td></tr>
+                    <tr><td>|</td><td>Element-wise OR</td><td>c(TRUE, FALSE) | c(FALSE, TRUE) → TRUE, TRUE</td></tr>
+                    <tr><td>!</td><td>NOT (negation)</td><td>!TRUE → FALSE</td></tr>
+                    <tr><td>&&</td><td>Short-circuit AND</td><td>Evaluates only first element</td></tr>
+                    <tr><td>||</td><td>Short-circuit OR</td><td>Evaluates only first element</td></tr>
+                </table>
+
+                <div class="code-block"># Logical Operators
+p &lt;- TRUE
+q &lt;- FALSE
+
+cat("p AND q:", p & q, "\n")      # FALSE
+cat("p OR q:", p | q, "\n")       # TRUE
+cat("NOT p:", !p, "\n")           # FALSE
+
+# Vector example
+v1 &lt;- c(TRUE, TRUE, FALSE)
+v2 &lt;- c(TRUE, FALSE, FALSE)
+cat("Element-wise AND:", v1 & v2, "\n")  # TRUE FALSE FALSE</div>
+
+                <h3>2.4 Assignment Operators</h3>
+                <p>Used to assign values to variables.</p>
+                <table>
+                    <tr><th>Operator</th><th>Description</th><th>Example</th></tr>
+                    <tr><td>&lt;-</td><td>Left assignment (preferred)</td><td>x &lt;- 5</td></tr>
+                    <tr><td>=</td><td>Equal assignment</td><td>x = 5</td></tr>
+                    <tr><td>-&gt;</td><td>Right assignment</td><td>5 -&gt; x</td></tr>
+                    <tr><td>&lt;&lt;-</td><td>Global assignment</td><td>x &lt;&lt;- 5</td></tr>
+                </table>
+
+                <h3>2.5 Special Operators</h3>
+                <p><strong>%in%</strong> — Checks if an element belongs to a vector.</p>
+                <div class="code-block"># %in% operator
+vec &lt;- c(10, 20, 30, 40)
+cat("15 in vec:", 15 %in% vec, "\n")   # FALSE
+cat("20 in vec:", 20 %in% vec, "\n")   # TRUE
+
+# %*% — Matrix multiplication
+m1 &lt;- matrix(1:4, nrow=2)
+m2 &lt;- matrix(5:8, nrow=2)
+result &lt;- m1 %*% m2</div>
+
+                <h3>3. Conclusion</h3>
+                <p>R operators are fundamental for data manipulation and analysis. Understanding operator precedence and vectorized operations is essential for efficient R programming.</p>
+            </div>
+        </div>
+
+        <!-- QUESTION 2 -->
+        <div class="question-block">
+            <div class="question-title">
+                <span class="qno">Q2.</span> Explain Control Statements and Functions in R. Write programs for Factorial and Fibonacci series using user-defined functions. <span class="marks">[10 Marks]</span>
+            </div>
+            <div class="answer-content">
+                <h3>1. Introduction</h3>
+                <p>Control statements direct the flow of program execution. Functions are reusable blocks of code that perform specific tasks. R supports conditional statements, loops, and user-defined functions.</p>
+
+                <h3>2. Control Statements in R</h3>
+
+                <h3>2.1 Conditional Statements</h3>
+                <p><strong>if statement:</strong> Executes code when condition is TRUE.</p>
+                <div class="code-block"># if statement
+x &lt;- 10
+if (x &gt; 5) {
+    cat("x is greater than 5\n")
+}</div>
+
+                <p><strong>if-else statement:</strong> Chooses between two paths.</p>
+                <div class="code-block"># if-else
+age &lt;- 18
+if (age &gt;= 18) {
+    cat("Eligible to vote\n")
+} else {
+    cat("Not eligible\n")
+}</div>
+
+                <p><strong>if-else-if ladder:</strong> Multiple conditions.</p>
+                <div class="code-block"># if-else-if
+marks &lt;- 75
+if (marks &gt;= 90) {
+    grade &lt;- "A"
+} else if (marks &gt;= 80) {
+    grade &lt;- "B"
+} else if (marks &gt;= 70) {
+    grade &lt;- "C"
+} else {
+    grade &lt;- "D"
+}
+cat("Grade:", grade, "\n")  # C</div>
+
+                <p><strong>switch() function:</strong> Multi-way branching.</p>
+                <div class="code-block"># switch
+choice &lt;- 2
+result &lt;- switch(choice, "First", "Second", "Third")
+cat(result, "\n")  # Second</div>
+
+                <h3>2.2 Looping Statements</h3>
+                <p><strong>for loop:</strong> Iterates over a sequence.</p>
+                <div class="code-block"># for loop
+for (i in 1:5) {
+    cat(i, " ")
+}
+# Output: 1  2  3  4  5</div>
+
+                <p><strong>while loop:</strong> Repeats while condition is TRUE.</p>
+                <div class="code-block"># while loop
+count &lt;- 1
+while (count &lt;= 5) {
+    cat(count, " ")
+    count &lt;- count + 1
+}</div>
+
+                <p><strong>repeat loop:</strong> Infinite loop with break condition.</p>
+                <div class="code-block"># repeat loop
+i &lt;- 1
+repeat {
+    cat(i, " ")
+    i &lt;- i + 1
+    if (i &gt; 5) break
+}</div>
+
+                <p><strong>Loop control:</strong> <code>break</code> exits loop; <code>next</code> skips iteration.</p>
+
+                <h3>3. Functions in R</h3>
+                <p>A function is defined using the <code>function()</code> keyword with syntax:</p>
+                <div class="code-block">function_name &lt;- function(arg1, arg2, ...) {
+    # function body
+    return(value)
+}</div>
+
+                <h3>4. Program: Factorial using User-Defined Function</h3>
+                <div class="code-block"># Factorial Program using Function
+
+factorial_calc &lt;- function(n) {
+    if (n &lt; 0) {
+        return("Factorial not defined for negative numbers")
+    } else if (n == 0 || n == 1) {
+        return(1)
+    } else {
+        fact &lt;- 1
+        for (i in 2:n) {
+            fact &lt;- fact * i
+        }
+        return(fact)
+    }
+}
+
+# Main execution
+num &lt;- as.integer(readline("Enter a number: "))
+result &lt;- factorial_calc(num)
+cat("Factorial of", num, "is:", result, "\n")
+
+# Alternative using recursion
+factorial_rec &lt;- function(n) {
+    if (n == 0 || n == 1) return(1)
+    return(n * factorial_rec(n - 1))
+}</div>
+                <div class="output-block">Output:
+Enter a number: 5
+Factorial of 5 is: 120</div>
+
+                <h3>5. Program: Fibonacci Series using User-Defined Function</h3>
+                <div class="code-block"># Fibonacci Series Program using Function
+
+fibonacci &lt;- function(n) {
+    if (n &lt;= 0) {
+        return("Please enter a positive integer")
+    } else if (n == 1) {
+        return(c(0))
+    } else if (n == 2) {
+        return(c(0, 1))
+    } else {
+        fib &lt;- numeric(n)
+        fib[1] &lt;- 0
+        fib[2] &lt;- 1
+        
+        for (i in 3:n) {
+            fib[i] &lt;- fib[i-1] + fib[i-2]
+        }
+        return(fib)
+    }
+}
+
+# Main execution
+terms &lt;- as.integer(readline("Enter number of terms: "))
+series &lt;- fibonacci(terms)
+cat("Fibonacci series with", terms, "terms:\n")
+cat(series, "\n")
+
+# Function to check if a number is Fibonacci
+is_fibonacci &lt;- function(num) {
+    a &lt;- 0
+    b &lt;- 1
+    while (b &lt; num) {
+        temp &lt;- b
+        b &lt;- a + b
+        a &lt;- temp
+    }
+    return(b == num || num == 0)
+}</div>
+                <div class="output-block">Output:
+Enter number of terms: 8
+Fibonacci series with 8 terms:
+0 1 1 2 3 5 8 13</div>
+
+                <h3>6. Key Points</h3>
+                <ul>
+                    <li>R uses lexical scoping — functions remember the environment where they were defined.</li>
+                    <li>Arguments can have default values: <code>function(x, y=10)</code></li>
+                    <li><code>...</code> allows passing variable number of arguments.</li>
+                    <li>Functions can be passed as arguments to other functions (higher-order functions).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- QUESTION 3 -->
+        <div class="question-block">
+            <div class="question-title">
+                <span class="qno">Q3.</span> Explain Interfacing with R. How does R connect with databases, files, and other applications? <span class="marks">[10 Marks]</span>
+            </div>
+            <div class="answer-content">
+                <h3>1. Introduction</h3>
+                <p>Interfacing in R refers to the ability of R to communicate and exchange data with external systems such as databases, files, web APIs, and other programming languages. This makes R a powerful tool for data analysis in real-world scenarios.</p>
+
+                <h3>2. Interfacing with Files</h3>
+
+                <h3>2.1 Reading and Writing Text Files</h3>
+                <div class="code-block"># Reading a CSV file
+data &lt;- read.csv("students.csv")
+head(data)
+
+# Writing to CSV
+write.csv(data, "output.csv", row.names = FALSE)
+
+# Reading text file
+lines &lt;- readLines("notes.txt")
+
+# Writing text file
+writeLines(c("Line 1", "Line 2"), "output.txt")</div>
+
+                <h3>2.2 Reading Excel Files</h3>
+                <p>R connects with Excel using packages like <code>readxl</code> and <code>xlsx</code>.</p>
+                <div class="code-block"># Install and load package
+install.packages("readxl")
+library(readxl)
+
+# Read Excel file
+excel_data &lt;- read_excel("data.xlsx", sheet = 1)
+
+# Read specific sheet
+sheet2 &lt;- read_excel("data.xlsx", sheet = "Sheet2")</div>
+
+                <h3>2.3 JSON and XML Files</h3>
+                <div class="code-block"># JSON using jsonlite package
+install.packages("jsonlite")
+library(jsonlite)
+
+# Read JSON
+json_data &lt;- fromJSON("data.json")
+
+# Write JSON
+write_json(json_data, "output.json")
+
+# XML using XML package
+library(XML)
+xml_data &lt;- xmlParse("data.xml")
+xml_root &lt;- xmlRoot(xml_data)</div>
+
+                <h3>3. Interfacing with Databases</h3>
+
+                <h3>3.1 MySQL Database</h3>
+                <p>R connects to MySQL using the <code>RMySQL</code> package.</p>
+                <div class="code-block"># MySQL Connection
+install.packages("RMySQL")
+library(RMySQL)
+
+# Establish connection
+con &lt;- dbConnect(MySQL(),
+    user = "root",
+    password = "password",
+    dbname = "university",
+    host = "localhost"
+)
+
+# Execute query
+result &lt;- dbGetQuery(con, "SELECT * FROM students")
+print(result)
+
+# Insert data
+query &lt;- "INSERT INTO students VALUES (101, 'Alice', 'CS')"
+dbExecute(con, query)
+
+# Close connection
+dbDisconnect(con)</div>
+
+                <h3>3.2 SQLite Database</h3>
+                <div class="code-block"># SQLite using RSQLite
+install.packages("RSQLite")
+library(RSQLite)
+
+# Connect to SQLite database
+con &lt;- dbConnect(SQLite(), "mydatabase.db")
+
+# Create table
+dbExecute(con, "CREATE TABLE IF NOT EXISTS employees 
+    (id INTEGER PRIMARY KEY, name TEXT, salary REAL)")
+
+# Insert data
+dbExecute(con, "INSERT INTO employees VALUES (1, 'John', 50000)")
+
+# Fetch data
+data &lt;- dbGetQuery(con, "SELECT * FROM employees")
+print(data)
+
+dbDisconnect(con)</div>
+
+                <h3>3.3 ODBC Connection</h3>
+                <p>For enterprise databases (Oracle, SQL Server, PostgreSQL), R uses ODBC.</p>
+                <div class="code-block"># ODBC connection
+install.packages("RODBC")
+library(RODBC)
+
+# Connect via DSN
+con &lt;- odbcConnect("MyDataSource", uid="user", pwd="pass")
+
+# Query
+data &lt;- sqlQuery(con, "SELECT * FROM sales")
+close(con)</div>
+
+                <h3>4. Interfacing with Other Programming Languages</h3>
+
+                <h3>4.1 R and Python (reticulate package)</h3>
+                <div class="code-block"># R calling Python
+install.packages("reticulate")
+library(reticulate)
+
+# Use Python in R
+py_run_string("import numpy as np")
+py_run_string("arr = np.array([1, 2, 3])")
+
+# Access Python objects
+py$arr</div>
+
+                <h3>4.2 R and C/C++ (Rcpp package)</h3>
+                <div class="code-block"># Rcpp for high-performance computing
+install.packages("Rcpp")
+library(Rcpp)
+
+cppFunction('
+    int add_cpp(int x, int y) {
+        return x + y;
+    }
+')
+
+# Call C++ function from R
+result &lt;- add_cpp(5, 3)  # Returns 8</div>
+
+                <h3>4.3 R and Java (rJava package)</h3>
+                <div class="code-block"># rJava for Java integration
+install.packages("rJava")
+library(rJava)
+
+.jinit()
+obj &lt;- .jnew("java/lang/String", "Hello from Java")</div>
+
+                <h3>5. Web APIs and HTTP Requests</h3>
+                <div class="code-block"># Using httr package for web APIs
+install.packages("httr")
+library(httr)
+
+# GET request
+response &lt;- GET("https://api.github.com/users/octocat")
+content &lt;- content(response, "parsed")
+
+# POST request
+response &lt;- POST("https://httpbin.org/post",
+    body = list(name = "R User", age = 25))
+
+# Web scraping with rvest
+library(rvest)
+page &lt;- read_html("https://example.com")
+titles &lt;- page %&gt;% html_nodes("h1") %&gt;% html_text()</div>
+
+                <h3>6. Summary Table</h3>
+                <table>
+                    <tr><th>Interface</th><th>Package</th><th>Purpose</th></tr>
+                    <tr><td>CSV/TXT Files</td><td>Base R</td><td>read.csv(), write.csv()</td></tr>
+                    <tr><td>Excel</td><td>readxl, xlsx</td><td>Read/write Excel files</td></tr>
+                    <tr><td>JSON</td><td>jsonlite</td><td>API data exchange</td></tr>
+                    <tr><td>MySQL</td><td>RMySQL</td><td>Relational database</td></tr>
+                    <tr><td>SQLite</td><td>RSQLite</td><td>Lightweight database</td></tr>
+                    <tr><td>ODBC</td><td>RODBC</td><td>Enterprise databases</td></tr>
+                    <tr><td>Python</td><td>reticulate</td><td>ML/AI integration</td></tr>
+                    <tr><td>C++</td><td>Rcpp</td><td>Performance optimization</td></tr>
+                    <tr><td>Web APIs</td><td>httr, rvest</td><td>Web data collection</td></tr>
+                </table>
+
+                <h3>7. Conclusion</h3>
+                <p>R's interfacing capabilities make it a versatile tool in the data science ecosystem. Whether connecting to databases, reading various file formats, or integrating with Python and C++, R serves as a central analytics hub.</p>
+            </div>
+        </div>
+
+        <!-- QUESTION 4 -->
+        <div class="question-block">
+            <div class="question-title">
+                <span class="qno">Q4.</span> Explain Vectors in R with creation, manipulation, and operations. <span class="marks">[10 Marks]</span>
+            </div>
+            <div class="answer-content">
+                <h3>1. Introduction</h3>
+                <p>A vector is the most basic data structure in R. It is a one-dimensional array that holds elements of the same data type (numeric, character, logical, or complex). All elements in a vector must be homogeneous.</p>
+
+                <h3>2. Creating Vectors</h3>
+
+                <h3>2.1 Using c() function</h3>
+                <div class="code-block"># Numeric vector
+num_vec &lt;- c(10, 20, 30, 40, 50)
+cat("Numeric:", num_vec, "\n")
+
+# Character vector
+char_vec &lt;- c("Alice", "Bob", "Charlie")
+cat("Character:", char_vec, "\n")
+
+# Logical vector
+log_vec &lt;- c(TRUE, FALSE, TRUE, TRUE)
+cat("Logical:", log_vec, "\n")
+
+# Complex vector
+comp_vec &lt;- c(2+3i, 4-1i)
+cat("Complex:", comp_vec, "\n")</div>
+
+                <h3>2.2 Using Sequence Functions</h3>
+                <div class="code-block"># Using colon operator
+v1 &lt;- 1:10
+cat("1:10 =", v1, "\n")
+
+# Using seq()
+v2 &lt;- seq(from = 0, to = 20, by = 5)
+cat("seq(0,20,5) =", v2, "\n")
+
+# Using rep()
+v3 &lt;- rep(5, times = 4)
+cat("rep(5,4) =", v3, "\n")
+
+v4 &lt;- rep(c(1, 2), each = 3)
+cat("rep(c(1,2), each=3) =", v4, "\n")</div>
+
+                <h3>2.3 Using Vector Functions</h3>
+                <div class="code-block"># Empty vector
+empty &lt;- vector("numeric", length = 5)
+cat("Empty numeric:", empty, "\n")
+
+# Named vector
+marks &lt;- c(Math = 85, Science = 90, English = 78)
+cat("Named vector:\n")
+print(marks)</div>
+
+                <h3>3. Vector Properties</h3>
+                <div class="code-block">vec &lt;- c(10, 20, 30, 40, 50)
+
+cat("Length:", length(vec), "\n")        # 5
+cat("Type:", typeof(vec), "\n")          # double
+cat("Class:", class(vec), "\n")          # numeric
+cat("Sum:", sum(vec), "\n")              # 150
+cat("Mean:", mean(vec), "\n")            # 30
+cat("Max:", max(vec), "\n")              # 50
+cat("Min:", min(vec), "\n")              # 10</div>
+
+                <h3>4. Accessing Vector Elements</h3>
+                <div class="code-block">vec &lt;- c(10, 20, 30, 40, 50, 60, 70, 80)
+
+# Indexing (R uses 1-based indexing)
+cat("First element:", vec[1], "\n")      # 10
+cat("Third element:", vec[3], "\n")      # 30
+
+# Multiple indices
+cat("Elements 2,4:", vec[c(2, 4)], "\n")
+
+# Range
+cat("Range 2:5:", vec[2:5], "\n")
+
+# Negative index (exclusion)
+cat("Exclude 1st:", vec[-1], "\n")
+
+# Logical indexing
+cat("Elements &gt; 30:", vec[vec &gt; 30], "\n")
+
+# Named indexing
+scores &lt;- c(A = 85, B = 90, C = 78)
+cat("Score B:", scores["B"], "\n")</div>
+
+                <h3>5. Vector Manipulation</h3>
+
+                <h3>5.1 Modifying Elements</h3>
+                <div class="code-block">vec &lt;- c(10, 20, 30, 40, 50)
+
+# Modify single element
+vec[2] &lt;- 25
+cat("After modification:", vec, "\n")
+
+# Modify multiple elements
+vec[c(1, 3)] &lt;- c(15, 35)
+cat("After multi-mod:", vec, "\n")
+
+# Append elements
+vec &lt;- c(vec, 60, 70)
+cat("After append:", vec, "\n")</div>
+
+                <h3>5.2 Deleting Elements</h3>
+                <div class="code-block">vec &lt;- c(10, 20, 30, 40, 50)
+
+# Remove by index
+vec &lt;- vec[-3]
+cat("After removing 3rd:", vec, "\n")
+
+# Remove by condition
+vec &lt;- vec[vec != 20]
+cat("After removing 20:", vec, "\n")</div>
+
+                <h3>6. Vector Operations</h3>
+
+                <h3>6.1 Arithmetic Operations (Vectorized)</h3>
+                <div class="code-block">v1 &lt;- c(1, 2, 3)
+v2 &lt;- c(4, 5, 6)
+
+cat("Addition:", v1 + v2, "\n")        # 5 7 9
+cat("Subtraction:", v1 - v2, "\n")     # -3 -3 -3
+cat("Multiplication:", v1 * v2, "\n")  # 4 10 18
+cat("Division:", v1 / v2, "\n")          # 0.25 0.4 0.5
+
+# Scalar operation
+cat("v1 + 10:", v1 + 10, "\n")         # 11 12 13</div>
+
+                <h3>6.2 Comparison Operations</h3>
+                <div class="code-block">v1 &lt;- c(10, 20, 30)
+v2 &lt;- c(15, 20, 25)
+
+cat("v1 &gt; v2:", v1 &gt; v2, "\n")        # FALSE FALSE TRUE
+cat("v1 == v2:", v1 == v2, "\n")      # FALSE TRUE FALSE</div>
+
+                <h3>6.3 Sorting and Ordering</h3>
+                <div class="code-block">vec &lt;- c(45, 12, 78, 23, 67)
+
+cat("Sorted:", sort(vec), "\n")         # 12 23 45 67 78
+cat("Descending:", sort(vec, decreasing = TRUE), "\n")
+cat("Order indices:", order(vec), "\n") # 2 4 1 5 3
+cat("Rank:", rank(vec), "\n")</div>
+
+                <h3>6.4 Missing Values</h3>
+                <div class="code-block">vec &lt;- c(10, NA, 30, NA, 50)
+
+cat("Has NA:", any(is.na(vec)), "\n")
+cat("NA positions:", which(is.na(vec)), "\n")
+cat("Remove NA:", na.omit(vec), "\n")
+cat("Mean (skip NA):", mean(vec, na.rm = TRUE), "\n")</div>
+
+                <h3>7. Conclusion</h3>
+                <p>Vectors are the building blocks of R programming. Understanding vector creation, indexing, manipulation, and vectorized operations is essential for efficient data analysis in R.</p>
+            </div>
+        </div>
+
+        <!-- QUESTION 5 -->
+        <div class="question-block">
+            <div class="question-title">
+                <span class="qno">Q5.</span> Explain Data Frames in R. Create an Employee Data Frame and demonstrate operations. <span class="marks">[10 Marks]</span>
+            </div>
+            <div class="answer-content">
+                <h3>1. Introduction</h3>
+                <p>A Data Frame is a two-dimensional tabular data structure in R, similar to a spreadsheet or SQL table. It is the most commonly used data structure for data analysis. Each column can be of a different data type, but all columns must have the same length.</p>
+
+                <h3>2. Characteristics of Data Frames</h3>
+                <ul>
+                    <li>Two-dimensional (rows and columns)</li>
+                    <li>Columns can be different data types (numeric, character, logical, factor)</li>
+                    <li>All columns must have equal length</li>
+                    <li>Column names and row names can be assigned</li>
+                    <li>Built on lists where each element is a vector</li>
+                </ul>
+
+                <h3>3. Creating a Data Frame</h3>
+
+                <h3>3.1 Using data.frame() Function</h3>
+                <div class="code-block"># Creating Employee Data Frame
+emp_id &lt;- c(101, 102, 103, 104, 105)
+emp_name &lt;- c("Alice", "Bob", "Charlie", "Diana", "Eve")
+emp_dept &lt;- c("IT", "HR", "Finance", "IT", "Marketing")
+emp_salary &lt;- c(50000, 45000, 60000, 55000, 48000)
+emp_joined &lt;- c(TRUE, TRUE, FALSE, TRUE, FALSE)
+
+employee_df &lt;- data.frame(
+    ID = emp_id,
+    Name = emp_name,
+    Department = emp_dept,
+    Salary = emp_salary,
+    Active = emp_joined,
+    stringsAsFactors = FALSE
+)
+
+# Display the data frame
+cat("Employee Data Frame:\n")
+print(employee_df)</div>
+                <div class="output-block">Output:
+    ID    Name Department Salary Active
+1 101   Alice         IT  50000   TRUE
+2 102     Bob         HR  45000   TRUE
+3 103 Charlie    Finance  60000  FALSE
+4 104   Diana         IT  55000   TRUE
+5 105     Eve  Marketing  48000  FALSE</div>
+
+                <h3>3.2 Creating from Existing Vectors</h3>
+                <div class="code-block"># Another way to create
+df2 &lt;- data.frame(
+    Product = c("Laptop", "Mouse", "Keyboard"),
+    Price = c(800, 25, 50),
+    Stock = c(50, 200, 150)
+)
+print(df2)</div>
+
+                <h3>4. Accessing Data Frame Elements</h3>
+                <div class="code-block"># Access columns
+employee_df$Name           # By column name
+employee_df[["Salary"]]  # By double bracket
+employee_df[, 2]           # By column index
+
+# Access rows
+employee_df[1, ]           # First row
+employee_df[2:4, ]        # Rows 2 to 4
+
+# Access specific cell
+employee_df[3, "Salary"]   # 60000
+employee_df$Salary[3]      # 60000
+
+# Access subset
+cat("IT Department:\n")
+print(employee_df[employee_df$Department == "IT", ])</div>
+
+                <h3>5. Data Frame Operations</h3>
+
+                <h3>5.1 Adding New Columns</h3>
+                <div class="code-block"># Add Bonus column (10% of salary)
+employee_df$Bonus &lt;- employee_df$Salary * 0.10
+
+# Add Experience column
+employee_df$Experience &lt;- c(5, 3, 8, 4, 2)
+
+cat("After adding columns:\n")
+print(employee_df)</div>
+
+                <h3>5.2 Adding New Rows</h3>
+                <div class="code-block"># Create new row
+new_emp &lt;- data.frame(
+    ID = 106,
+    Name = "Frank",
+    Department = "HR",
+    Salary = 52000,
+    Active = TRUE,
+    Bonus = 5200,
+    Experience = 6
+)
+
+# Add row using rbind
+employee_df &lt;- rbind(employee_df, new_emp)
+cat("After adding row:\n")
+print(employee_df)</div>
+
+                <h3>5.3 Deleting Columns and Rows</h3>
+                <div class="code-block"># Delete column
+employee_df$Bonus &lt;- NULL
+
+# Delete row
+employee_df &lt;- employee_df[-6, ]  # Remove 6th row</div>
+
+                <h3>5.4 Modifying Data</h3>
+                <div class="code-block"># Modify single value
+employee_df[2, "Salary"] &lt;- 48000
+
+# Modify entire column
+employee_df$Salary &lt;- employee_df$Salary * 1.05  # 5% raise
+
+cat("After 5% raise:\n")
+print(employee_df)</div>
+
+                <h3>6. Data Frame Functions</h3>
+                <div class="code-block"># Structure and summary
+cat("Structure:\n")
+str(employee_df)
+
+cat("\nSummary:\n")
+summary(employee_df)
+
+cat("\nDimensions:", dim(employee_df), "\n")
+cat("Column names:", names(employee_df), "\n")
+cat("Number of rows:", nrow(employee_df), "\n")
+cat("Number of cols:", ncol(employee_df), "\n")
+cat("First 3 rows:\n")
+print(head(employee_df, 3))</div>
+
+                <h3>7. Filtering and Subsetting</h3>
+                <div class="code-block"># Filter employees with salary > 50000
+high_salary &lt;- employee_df[employee_df$Salary &gt; 50000, ]
+cat("High Salary Employees:\n")
+print(high_salary)
+
+# Filter IT department active employees
+it_active &lt;- employee_df[employee_df$Department == "IT" & 
+                         employee_df$Active == TRUE, ]
+cat("\nActive IT Employees:\n")
+print(it_active)
+
+# Select specific columns
+emp_subset &lt;- employee_df[, c("Name", "Department", "Salary")]
+cat("\nSelected Columns:\n")
+print(emp_subset)</div>
+
+                <h3>8. Sorting Data Frames</h3>
+                <div class="code-block"># Sort by Salary (ascending)
+sorted_df &lt;- employee_df[order(employee_df$Salary), ]
+cat("Sorted by Salary:\n")
+print(sorted_df)
+
+# Sort by Department then Salary
+sorted_df2 &lt;- employee_df[order(employee_df$Department, 
+                               -employee_df$Salary), ]
+cat("\nSorted by Dept (desc salary):\n")
+print(sorted_df2)</div>
+
+                <h3>9. Merging Data Frames</h3>
+                <div class="code-block"># Create department info
+dept_info &lt;- data.frame(
+    Department = c("IT", "HR", "Finance", "Marketing"),
+    Manager = c("Mr. Smith", "Ms. Jones", "Mr. Brown", "Ms. Davis"),
+    Location = c("Building A", "Building B", "Building A", "Building C")
+)
+
+# Merge on Department column
+merged_df &lt;- merge(employee_df, dept_info, by = "Department")
+cat("Merged Data Frame:\n")
+print(merged_df)</div>
+
+                <h3>10. Conclusion</h3>
+                <p>Data frames are the cornerstone of data analysis in R. They provide a flexible, spreadsheet-like structure for storing and manipulating heterogeneous data. Mastering data frame operations is essential for any R programmer.</p>
+            </div>
+        </div>
+
+        <!-- QUESTION 6 -->
+        <div class="question-block">
+            <div class="question-title">
+                <span class="qno">Q6.</span> Explain Factors and Tables in R with examples. <span class="marks">[10 Marks]</span>
+            </div>
+            <div class="answer-content">
+                <h3>1. Introduction</h3>
+                <p>Factors and tables are important data structures in R for handling categorical data. Factors store categorical variables efficiently, while tables provide frequency distributions and cross-tabulations.</p>
+
+                <h3>2. Factors in R</h3>
+
+                <h3>2.1 What is a Factor?</h3>
+                <p>A factor is a data structure used to store categorical variables. It stores data as levels (categories) and internally represents them as integers, making it memory-efficient for statistical modeling.</p>
+
+                <h3>2.2 Creating Factors</h3>
+                <div class="code-block"># Create a factor from character vector
+blood_group &lt;- c("A", "B", "O", "AB", "A", "O", "B", "A")
+bg_factor &lt;- factor(blood_group)
+
+cat("Factor:\n")
+print(bg_factor)
+
+cat("\nLevels:", levels(bg_factor), "\n")
+cat("Number of levels:", nlevels(bg_factor), "\n")
+cat("Class:", class(bg_factor), "\n")</div>
+                <div class="output-block">Output:
+Factor:
+[1] A  B  O  AB A  O  B  A 
+Levels: A AB B O
+
+Levels: A AB B O
+Number of levels: 4
+Class: factor</div>
+
+                <h3>2.3 Factor with Ordered Levels</h3>
+                <div class="code-block"># Ordered factor (e.g., education level)
+education &lt;- c("High School", "Bachelor", "Master", 
+               "Bachelor", "PhD", "Master")
+edu_factor &lt;- factor(education, 
+    levels = c("High School", "Bachelor", "Master", "PhD"),
+    ordered = TRUE)
+
+cat("Ordered Factor:\n")
+print(edu_factor)
+
+cat("\nIs Bachelor > High School?:", 
+    edu_factor[2] &gt; edu_factor[1], "\n")</div>
+
+                <h3>2.4 Factor with Labels</h3>
+                <div class="code-block"># Numeric to factor with labels
+gender_code &lt;- c(1, 2, 1, 2, 1, 1, 2)
+gender &lt;- factor(gender_code, 
+    levels = c(1, 2),
+    labels = c("Male", "Female"))
+
+cat("Gender Factor:\n")
+print(gender)</div>
+
+                <h3>2.5 Modifying Factors</h3>
+                <div class="code-block"># Add new level
+levels(bg_factor) &lt;- c(levels(bg_factor), "Unknown")
+cat("After adding level:\n")
+print(levels(bg_factor))
+
+# Reorder levels
+bg_factor &lt;- factor(bg_factor, 
+    levels = c("O", "A", "B", "AB", "Unknown"))
+cat("Reordered levels:", levels(bg_factor), "\n")
+
+# Drop unused levels
+small_factor &lt;- factor(c("A", "B", "A"))
+cat("Original levels:", levels(small_factor), "\n")
+small_factor &lt;- droplevels(small_factor)
+cat("After droplevels:", levels(small_factor), "\n")</div>
+
+                <h3>2.6 Factor Applications</h3>
+                <div class="code-block"># Factors in data frames
+df &lt;- data.frame(
+    Name = c("Alice", "Bob", "Charlie"),
+    Department = factor(c("IT", "HR", "IT")),
+    Performance = factor(c("Good", "Average", "Excellent"),
+        levels = c("Poor", "Average", "Good", "Excellent"),
+        ordered = TRUE)
+)
+
+cat("Data Frame with Factors:\n")
+print(df)
+str(df)</div>
+
+                <h3>3. Tables in R</h3>
+
+                <h3>3.1 What is a Table?</h3>
+                <p>A table in R represents frequency distributions. The <code>table()</code> function creates contingency tables showing the count of each unique value or combination of values.</p>
+
+                <h3>3.2 One-Way Frequency Table</h3>
+                <div class="code-block"># Simple frequency table
+grades &lt;- c("A", "B", "A", "C", "B", "A", "B", "C", "A", "A")
+grade_table &lt;- table(grades)
+
+cat("Grade Frequency Table:\n")
+print(grade_table)
+
+cat("\nProportions:\n")
+print(prop.table(grade_table))
+
+cat("\nPercentages:\n")
+print(round(prop.table(grade_table) * 100, 2))</div>
+                <div class="output-block">Output:
+Grade Frequency Table:
+grades
+A B C 
+5 3 2 
+
+Proportions:
+grades
+  A   B   C 
+0.5 0.3 0.2 
+
+Percentages:
+grades
+  A   B   C 
+50  30  20</div>
+
+                <h3>3.3 Two-Way Contingency Table</h3>
+                <div class="code-block"># Cross-tabulation
+gender &lt;- c("M", "F", "M", "F", "M", "F", "M", "F")
+section &lt;- c("A", "A", "B", "B", "A", "B", "B", "A")
+
+# Two-way table
+cross_tab &lt;- table(gender, section)
+cat("Cross-tabulation:\n")
+print(cross_tab)</div>
+                <div class="output-block">Output:
+        section
+gender   A B
+     F 2 2
+     M 2 2</div>
+
+                <h3>3.4 Table with Data Frames</h3>
+                <div class="code-block"># Using data frame columns
+student_df &lt;- data.frame(
+    Name = c("A", "B", "C", "D", "E", "F"),
+    Gender = c("M", "F", "M", "F", "M", "F"),
+    Branch = c("CS", "IT", "CS", "IT", "IT", "CS"),
+    Result = c("Pass", "Pass", "Fail", "Pass", "Pass", "Fail")
+)
+
+# Table by Gender and Result
+cat("Gender vs Result:\n")
+print(table(student_df$Gender, student_df$Result))
+
+# Table by Branch and Result
+cat("\nBranch vs Result:\n")
+print(table(student_df$Branch, student_df$Result))</div>
+
+                <h3>3.5 Advanced Table Operations</h3>
+                <div class="code-block"># Margin totals
+tab &lt;- table(student_df$Gender, student_df$Result)
+cat("With margins:\n")
+print(addmargins(tab))
+
+# Row percentages
+cat("\nRow percentages:\n")
+print(round(prop.table(tab, margin = 1) * 100, 2))
+
+# Column percentages
+cat("\nColumn percentages:\n")
+print(round(prop.table(tab, margin = 2) * 100, 2))
+
+# Flat table (multi-dimensional)
+cat("\nFlat table (Gender x Branch x Result):\n")
+print(ftable(student_df$Gender, student_df$Branch, student_df$Result))</div>
+
+                <h3>3.6 xtabs() for Formula Interface</h3>
+                <div class="code-block"># Using xtabs with formula
+survey &lt;- data.frame(
+    Gender = rep(c("Male", "Female"), each = 6),
+    Preference = rep(c("Tea", "Coffee", "Juice"), 4),
+    Count = c(10, 15, 5, 12, 8, 10, 8, 10, 12, 14, 6, 8)
+)
+
+# Create table with counts
+tab_xtabs &lt;- xtabs(Count ~ Gender + Preference, data = survey)
+cat("xtabs table:\n")
+print(tab_xtabs)</div>
+
+                <h3>4. Converting Between Factors and Tables</h3>
+                <div class="code-block"># Factor to table
+f &lt;- factor(c("A", "B", "A", "A", "C", "B"))
+f_tab &lt;- table(f)
+cat("From factor:\n")
+print(f_tab)
+
+# Table to data frame
+df_from_tab &lt;- as.data.frame(f_tab)
+cat("\nAs data frame:\n")
+print(df_from_tab)</div>
+
+                <h3>5. Conclusion</h3>
+                <p>Factors efficiently store categorical data and are essential for statistical modeling. Tables provide quick frequency summaries and cross-tabulations. Together, they form the foundation for categorical data analysis in R.</p>
+            </div>
+        </div>
+
+        <!-- QUESTION 7 -->
+        <div class="question-block">
+            <div class="question-title">
+                <span class="qno">Q7.</span> Explain various functions used while creating graphs in R. <span class="marks">[10 Marks]</span>
+            </div>
+            <div class="answer-content">
+                <h3>1. Introduction</h3>
+                <p>R provides powerful and flexible graphics capabilities. The base graphics system offers a wide range of functions for creating various types of plots. R also supports advanced graphics through packages like ggplot2 and lattice.</p>
+
+                <h3>2. Basic Plotting Functions</h3>
+
+                <h3>2.1 plot() — Generic Plotting Function</h3>
+                <p>The <code>plot()</code> function is the most versatile plotting function in R. It creates scatter plots by default but adapts based on input data.</p>
+                <div class="code-block"># Basic scatter plot
+x &lt;- 1:10
+y &lt;- c(2, 5, 3, 8, 7, 9, 11, 14, 12, 16)
+
+plot(x, y,
+     main = "Simple Scatter Plot",
+     xlab = "X Axis Label",
+     ylab = "Y Axis Label",
+     col = "blue",
+     pch = 19,        # Point character (solid circle)
+     cex = 1.5)       # Point size
+
+# Add grid
+grid()</div>
+
+                <h3>2.2 Line Plot</h3>
+                <div class="code-block"># Line plot
+time &lt;- 1:12
+sales &lt;- c(120, 135, 148, 160, 175, 190, 210, 205, 220, 240, 255, 270)
+
+plot(time, sales, type = "l",           # "l" for line
+     main = "Monthly Sales Trend",
+     xlab = "Month", ylab = "Sales",
+     col = "red", lwd = 2)
+
+# Add points on line
+points(time, sales, col = "blue", pch = 19)
+
+# type options: "p"=points, "l"=line, "b"=both, 
+# "c"=line only, "o"=overplotted, "h"=histogram, 
+# "s"=stair steps, "n"=no plot</div>
+
+                <h3>2.3 Bar Plot</h3>
+                <div class="code-block"># Bar plot
+categories &lt;- c("A", "B", "C", "D")
+values &lt;- c(25, 40, 30, 55)
+
+barplot(values, 
+    names.arg = categories,
+    main = "Sales by Category",
+    xlab = "Category", ylab = "Sales",
+    col = c("red", "green", "blue", "orange"),
+    border = "black",
+    ylim = c(0, 70))
+
+# Horizontal bar plot
+barplot(values, names.arg = categories,
+    main = "Horizontal Bar Plot",
+    horiz = TRUE,
+    col = "steelblue")</div>
+
+                <h3>2.4 Histogram</h3>
+                <div class="code-block"># Histogram
+scores &lt;- rnorm(1000, mean = 70, sd = 10)
+
+hist(scores,
+    main = "Distribution of Exam Scores",
+    xlab = "Score",
+    ylab = "Frequency",
+    col = "lightblue",
+    border = "white",
+    breaks = 20,           # Number of bins
+    freq = TRUE)           # Frequency (FALSE for density)
+
+# Add density curve
+lines(density(scores), col = "red", lwd = 2)</div>
+
+                <h3>2.5 Pie Chart</h3>
+                <div class="code-block"># Pie chart
+labels &lt;- c("Product A", "Product B", "Product C", "Product D")
+sizes &lt;- c(30, 25, 25, 20)
+colors &lt;- c("#FF6B6B", "#4ECDC4", "#45B7D1", "#96CEB4")
+
+pie(sizes, 
+    labels = labels,
+    main = "Market Share",
+    col = colors,
+    clockwise = TRUE,
+    init.angle = 90)
+
+# Add percentages
+pct &lt;- round(sizes / sum(sizes) * 100)
+lbl &lt;- paste(labels, pct, "%", sep = " ")
+pie(sizes, labels = lbl, main = "Market Share with %", col = colors)</div>
+
+                <h3>2.6 Box Plot</h3>
+                <div class="code-block"># Box plot
+group_a &lt;- c(65, 70, 75, 80, 85, 72, 78)
+group_b &lt;- c(55, 60, 65, 70, 75, 62, 68)
+group_c &lt;- c(70, 75, 80, 85, 90, 77, 83)
+
+boxplot(group_a, group_b, group_c,
+    names = c("Group A", "Group B", "Group C"),
+    main = "Score Distribution by Group",
+    ylab = "Score",
+    col = c("lightcoral", "lightgreen", "lightblue"),
+    border = "darkblue",
+    notch = TRUE)         # Notched box plot</div>
+
+                <h3>3. Advanced Plotting Functions</h3>
+
+                <h3>3.1 Adding Elements to Plots</h3>
+                <div class="code-block">x &lt;- 1:10
+y1 &lt;- x^2
+y2 &lt;- x^3
+
+# Base plot
+plot(x, y1, type = "b", col = "blue", pch = 19,
+     main = "Multiple Lines", xlab = "X", ylab = "Y")
+
+# Add second line
+lines(x, y2, type = "b", col = "red", pch = 17)
+
+# Add legend
+legend("topleft", 
+    legend = c("x^2", "x^3"),
+    col = c("blue", "red"),
+    pch = c(19, 17),
+    lty = 1,
+    title = "Functions")
+
+# Add text annotation
+text(5, 80, "Intersection area", col = "darkgreen")
+
+# Add arrows
+arrows(5, 75, 5, 50, length = 0.1, col = "darkgreen")
+
+# Add reference line
+abline(h = 50, col = "gray", lty = 2)   # Horizontal line
+abline(v = 5, col = "gray", lty = 2)    # Vertical line</div>
+
+                <h3>3.2 Multiple Plots in One Window</h3>
+                <div class="code-block"># Layout for multiple plots
+par(mfrow = c(2, 2))   # 2 rows, 2 columns
+
+# Plot 1
+plot(1:10, (1:10)^2, main = "Plot 1", type = "l", col = "red")
+
+# Plot 2
+barplot(c(3, 5, 7, 4), main = "Plot 2", col = "blue")
+
+# Plot 3
+pie(c(20, 30, 50), main = "Plot 3", labels = c("A", "B", "C"))
+
+# Plot 4
+hist(rnorm(100), main = "Plot 4", col = "green")
+
+# Reset layout
+par(mfrow = c(1, 1))</div>
+
+                <h3>3.3 Saving Plots</h3>
+                <div class="code-block"># Save as PNG
+png("myplot.png", width = 800, height = 600)
+plot(1:10, (1:10)^2, main = "Saved Plot")
+dev.off()
+
+# Save as PDF
+pdf("myplot.pdf", width = 8, height = 6)
+plot(1:10, (1:10)^2, main = "PDF Plot")
+dev.off()
+
+# Save as JPEG
+jpeg("myplot.jpg", quality = 95)
+plot(1:10, (1:10)^2, main = "JPEG Plot")
+dev.off()</div>
+
+                <h3>4. Customization Parameters</h3>
+                <table>
+                    <tr><th>Parameter</th><th>Description</th><th>Example</th></tr>
+                    <tr><td>main</td><td>Plot title</td><td>main = "Title"</td></tr>
+                    <tr><td>xlab, ylab</td><td>Axis labels</td><td>xlab = "X Label"</td></tr>
+                    <tr><td>col</td><td>Color</td><td>col = "red"</td></tr>
+                    <tr><td>pch</td><td>Point character</td><td>pch = 19</td></tr>
+                    <tr><td>lty</td><td>Line type</td><td>lty = 2 (dashed)</td></tr>
+                    <tr><td>lwd</td><td>Line width</td><td>lwd = 2</td></tr>
+                    <tr><td>cex</td><td>Character expansion</td><td>cex = 1.5</td></tr>
+                    <tr><td>ylim, xlim</td><td>Axis limits</td><td>ylim = c(0, 100)</td></tr>
+                    <tr><td>las</td><td>Axis label style</td><td>las = 1 (horizontal)</td></tr>
+                    <tr><td>bg</td><td>Background color</td><td>bg = "white"</td></tr>
+                </table>
+
+                <h3>5. Colors in R</h3>
+                <div class="code-block"># Named colors
+colors()  # List all 657 named colors
+
+# Color palettes
+heat.colors(5)      # Heat colors
+topo.colors(5)      # Topographic colors
+rainbow(5)          # Rainbow colors
+terrain.colors(5)   # Terrain colors
+cm.colors(5)        # Cyan-magenta colors
+
+# Custom palette
+mypal &lt;- colorRampPalette(c("red", "yellow", "green"))
+
+# Using in plot
+barplot(1:5, col = mypal(5))</div>
+
+                <h3>6. Conclusion</h3>
+                <p>R's graphics system is highly customizable. From simple scatter plots to complex multi-panel visualizations, R provides all necessary functions. Understanding par(), plot(), and annotation functions enables creation of publication-quality graphs.</p>
+            </div>
+        </div>
+
+        <!-- QUESTION 8 -->
+        <div class="question-block">
+            <div class="question-title">
+                <span class="qno">Q8.</span> Explain the R Apply Family of Functions with examples. <span class="marks">[10 Marks]</span>
+            </div>
+            <div class="answer-content">
+                <h3>1. Introduction</h3>
+                <p>The apply family is a collection of functions in R used to manipulate data structures without using explicit loops. They provide a vectorized, functional programming approach that is more efficient and concise than traditional for-loops.</p>
+
+                <h3>2. Why Use Apply Functions?</h3>
+                <ul>
+                    <li><strong>Vectorization:</strong> Operations are applied to entire vectors/columns at once</li>
+                    <li><strong>Conciseness:</strong> Less code compared to loops</li>
+                    <li><strong>Performance:</strong> Often faster than explicit loops</li>
+                    <li><strong>Functional style:</strong> Cleaner, more readable code</li>
+                    <li><strong>No index management:</strong> No need to track loop counters</li>
+                </ul>
+
+                <h3>3. apply() — Apply over Matrix/Array Margins</h3>
+                <p>The <code>apply()</code> function applies a function to the rows or columns of a matrix or array.</p>
+
+                <div class="code-block"># Syntax: apply(X, MARGIN, FUN, ...)
+# MARGIN = 1 → rows, MARGIN = 2 → columns
+
+# Create a matrix
+scores &lt;- matrix(c(85, 90, 78, 92, 88, 76, 95, 89, 82), 
+                 nrow = 3, byrow = TRUE)
+rownames(scores) &lt;- c("Student1", "Student2", "Student3")
+colnames(scores) &lt;- c("Math", "Science", "English")
+
+cat("Score Matrix:\n")
+print(scores)
+
+# Apply mean across rows (MARGIN = 1)
+row_means &lt;- apply(scores, MARGIN = 1, FUN = mean)
+cat("\nRow Means (Student averages):\n")
+print(round(row_means, 2))
+
+# Apply sum across columns (MARGIN = 2)
+col_sums &lt;- apply(scores, MARGIN = 2, FUN = sum)
+cat("\nColumn Sums (Subject totals):\n")
+print(col_sums)
+
+# Apply custom function
+range_vals &lt;- apply(scores, 1, function(x) max(x) - min(x))
+cat("\nRange for each student:\n")
+print(range_vals)</div>
+                <div class="output-block">Output:
+Score Matrix:
+         Math Science English
+Student1   85      90      78
+Student2   92      88      76
+Student3   95      89      82
+
+Row Means (Student averages):
+Student1 Student2 Student3 
+   84.33    85.33    88.67 
+
+Column Sums (Subject totals):
+  Math Science English 
+   272     267     236</div>
+
+                <h3>4. lapply() — Apply over List, Return List</h3>
+                <p>The <code>lapply()</code> function applies a function to each element of a list or vector and always returns a list.</p>
+
+                <div class="code-block"># Syntax: lapply(X, FUN, ...)
+
+# Apply to vector
+nums &lt;- c(4, 9, 16, 25)
+sqrt_list &lt;- lapply(nums, sqrt)
+cat("Square roots (list):\n")
+print(sqrt_list)
+
+# Apply to list
+student_list &lt;- list(
+    Alice = c(85, 90, 88),
+    Bob = c(78, 82, 80),
+    Charlie = c(92, 95, 90)
+)
+
+# Calculate mean for each student
+student_means &lt;- lapply(student_list, mean)
+cat("\nStudent means:\n")
+print(student_means)
+
+# Apply with additional arguments
+student_max &lt;- lapply(student_list, max, na.rm = TRUE)
+cat("\nStudent maximums:\n")
+print(student_max)
+
+# Using anonymous function
+student_range &lt;- lapply(student_list, function(x) max(x) - min(x))
+cat("\nStudent score ranges:\n")
+print(student_range)</div>
+
+                <h3>5. sapply() — Simplified lapply()</h3>
+                <p>The <code>sapply()</code> function is a wrapper around <code>lapply()</code> that attempts to simplify the output to a vector or matrix instead of a list.</p>
+
+                <div class="code-block"># Syntax: sapply(X, FUN, ...)
+
+# Returns vector instead of list
+nums &lt;- c(1, 4, 9, 16, 25)
+sqrt_vec &lt;- sapply(nums, sqrt)
+cat("Square roots (vector):\n")
+print(sqrt_vec)
+cat("Class:", class(sqrt_vec), "\n")
+
+# Compare lapply vs sapply
+my_list &lt;- list(a = 1:5, b = 6:10, c = 11:15)
+
+cat("\nlapply result (list):\n")
+print(lapply(my_list, sum))
+
+cat("\nsapply result (vector):\n")
+print(sapply(my_list, sum))
+
+# sapply with data frame
+df &lt;- data.frame(A = 1:5, B = 6:10, C = 11:15)
+cat("\nColumn means (sapply):\n")
+print(sapply(df, mean))
+
+cat("\nColumn classes (sapply):\n")
+print(sapply(df, class))</div>
+                <div class="output-block">Output:
+Square roots (vector):
+[1] 1 2 3 4 5
+Class: numeric
+
+lapply result (list):
+$a
+[1] 15
+$b
+[1] 40
+$c
+[1] 65
+
+sapply result (vector):
+ a  b  c 
+15 40 65</div>
+
+                <h3>6. tapply() — Apply by Group</h3>
+                <p>The <code>tapply()</code> function applies a function to subsets of a vector, grouped by another vector or factor.</p>
+
+                <div class="code-block"># Syntax: tapply(X, INDEX, FUN, ...)
+
+# Employee data
+salary &lt;- c(50000, 60000, 45000, 70000, 55000, 48000, 65000, 52000)
+dept &lt;- c("IT", "IT", "HR", "HR", "IT", "HR", "IT", "HR")
+
+# Average salary by department
+dept_avg &lt;- tapply(salary, dept, mean)
+cat("Average salary by department:\n")
+print(round(dept_avg, 2))
+
+# Multiple statistics by group
+dept_stats &lt;- tapply(salary, dept, function(x) c(mean = mean(x), 
+                                                    max = max(x), 
+                                                    min = min(x)))
+cat("\nDepartment statistics:\n")
+print(dept_stats)
+
+# With data frame
+student_df &lt;- data.frame(
+    Score = c(85, 90, 78, 92, 88, 76, 95, 89),
+    Gender = c("M", "F", "M", "F", "M", "F", "M", "F"),
+    Section = c("A", "A", "B", "B", "A", "B", "B", "A")
+)
+
+# Average score by gender
+cat("\nAverage by Gender:\n")
+print(tapply(student_df$Score, student_df$Gender, mean))
+
+# Average score by gender AND section
+cat("\nAverage by Gender & Section:\n")
+print(tapply(student_df$Score, list(student_df$Gender, student_df$Section), mean))</div>
+                <div class="output-block">Output:
+Average salary by department:
+    HR     IT 
+53750 58750 
+
+Average by Gender:
+  F   M 
+84  90</div>
+
+                <h3>7. mapply() — Multivariate sapply()</h3>
+                <p>The <code>mapply()</code> function is a multivariate version of <code>sapply()</code>. It applies a function to multiple vectors or lists in parallel.</p>
+
+                <div class="code-block"># Syntax: mapply(FUN, ..., MoreArgs = NULL)
+
+# Create multiple sequences
+# Without mapply (using loop)
+result1 &lt;- list()
+for(i in 1:4) {
+    result1[[i]] &lt;- rep(i, i)
+}
+cat("Using loop:\n")
+print(result1)
+
+# With mapply
+result2 &lt;- mapply(rep, 1:4, 1:4, SIMPLIFY = FALSE)
+cat("\nUsing mapply:\n")
+print(result2)
+
+# Calculate areas of rectangles
+lengths &lt;- c(2, 3, 4, 5)
+widths &lt;- c(3, 4, 5, 6)
+areas &lt;- mapply(function(l, w) l * w, lengths, widths)
+cat("\nRectangle areas:\n")
+print(areas)
+
+# Vectorized function with mapply
+power &lt;- mapply(function(base, exp) base^exp, 
+               base = c(2, 3, 4), 
+               exp = c(3, 2, 2))
+cat("\nPowers:\n")
+print(power)</div>
+
+                <h3>8. vapply() — Safe sapply()</h3>
+                <p>The <code>vapply()</code> function is similar to <code>sapply()</code> but requires specifying the expected output type, making it safer and faster.</p>
+
+                <div class="code-block"># Syntax: vapply(X, FUN, FUN.VALUE, ...)
+
+nums &lt;- list(1:3, 4:6, 7:9)
+
+# Specify output should be numeric vector of length 1
+result &lt;- vapply(nums, sum, numeric(1))
+cat("vapply result:\n")
+print(result)
+
+# Specify output should be character
+cars &lt;- list(c("Toyota", "Honda"), c("Ford", "GM", "Tesla"))
+first_car &lt;- vapply(cars, function(x) x[1], character(1))
+cat("\nFirst car in each list:\n")
+print(first_car)
+
+# With data frame - get column means, ensure numeric output
+df &lt;- data.frame(A = 1:5, B = 6:10)
+means &lt;- vapply(df, mean, numeric(1))
+cat("\nColumn means (vapply):\n")
+print(means)</div>
+
+                <h3>9. Comparison Table</h3>
+                <table>
+                    <tr><th>Function</th><th>Input</th><th>Output</th><th>Use Case</th></tr>
+                    <tr><td>apply()</td><td>Matrix/Array</td><td>Vector/Array</td><td>Row/column operations</td></tr>
+                    <tr><td>lapply()</td><td>List/Vector</td><td>List</td><td>Apply to each element</td></tr>
+                    <tr><td>sapply()</td><td>List/Vector</td><td>Vector/Matrix</td><td>Simplified lapply</td></tr>
+                    <tr><td>tapply()</td><td>Vector + Factor</td><td>Vector/Array</td><td>Group-wise operations</td></tr>
+                    <tr><td>mapply()</td><td>Multiple vectors</td><td>Vector/List</td><td>Parallel application</td></tr>
+                    <tr><td>vapply()</td><td>List/Vector</td><td>Specified type</td><td>Type-safe sapply</td></tr>
+                </table>
+
+                <h3>10. Practical Example: Data Processing</h3>
+                <div class="code-block"># Complete example using apply family
+
+# Sample data: student scores across subjects
+student_data &lt;- data.frame(
+    Name = c("Alice", "Bob", "Charlie", "Diana", "Eve"),
+    Math = c(85, 78, 92, 88, 76),
+    Science = c(90, 82, 88, 95, 80),
+    English = c(88, 85, 90, 82, 78),
+    Gender = c("F", "M", "M", "F", "F")
+)
+
+cat("Student Data:\n")
+print(student_data)
+
+# 1. Calculate total and average for each student (apply)
+score_cols &lt;- student_data[, c("Math", "Science", "English")]
+student_data$Total &lt;- apply(score_cols, 1, sum)
+student_data$Average &lt;- apply(score_cols, 1, mean)
+
+cat("\nWith Totals and Averages:\n")
+print(student_data)
+
+# 2. Subject-wise statistics (sapply)
+cat("\nSubject Statistics:\n")
+print(sapply(score_cols, function(x) c(Min = min(x), 
+                                        Max = max(x), 
+                                        Mean = mean(x), 
+                                        SD = sd(x))))
+
+# 3. Average by gender (tapply)
+cat("\nAverage Score by Gender:\n")
+print(tapply(student_data$Average, student_data$Gender, mean))
+
+# 4. Grade assignment (lapply/sapply)
+assign_grade &lt;- function(avg) {
+    if(avg &gt;= 90) "A"
+    else if(avg &gt;= 80) "B"
+    else if(avg &gt;= 70) "C"
+    else "D"
+}
+student_data$Grade &lt;- sapply(student_data$Average, assign_grade)
+cat("\nFinal Result with Grades:\n")
+print(student_data)</div>
+
+                <h3>11. Conclusion</h3>
+                <p>The apply family provides elegant, efficient alternatives to loops in R. Choosing the right function depends on input type and desired output: <code>apply()</code> for matrices, <code>lapply()/sapply()</code> for lists, <code>tapply()</code> for grouped operations, and <code>mapply()</code> for parallel vectors. Mastering these functions is essential for writing idiomatic, efficient R code.</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #666; font-size: 14px;">
+            <p><strong>End of Unit 5 — R Programming</strong></p>
+            <p>Big Data Analytics (BDA) | Examination Preparation Material</p>
+        </div>
+    </div>
+
+    <script>
+        // Theme toggle functionality
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                icon.textContent = '☀️';
+                text.textContent = 'Light Mode';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.textContent = '🌙';
+                text.textContent = 'Dark Mode';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+        
+        // Load saved theme preference
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('themeIcon').textContent = '☀️';
+                document.getElementById('themeText').textContent = 'Light Mode';
+            }
+        })();
+    </script>
+</body>
+</html>
